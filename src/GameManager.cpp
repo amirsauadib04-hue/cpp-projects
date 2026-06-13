@@ -249,16 +249,19 @@ void GameControler::Menu(){
     cout << (plynow->getEnergy() >= hero->getA1Energy() ? "1."+hero->getA1Name()+'\n' : "") <<
     (plynow->getEnergy() >= hero->getA2Energy() ? "2."+hero->getA2Name()+'\n' : "") << 
     (plynow->getActive() >= hero->getSpecial() && plynow->getEnergy() >= hero->getSpEnergy() 
-    && plynow->getLiveHeroes() != 1 ? "3."+hero->getSpName()+'\n' : "") << "select a ability (-1 for back) : ";
+    ? "3."+hero->getSpName()+'\n' : "") 
+    << "select a ability (-1 for back) : ";
 
     cin >> ch;
     printDash();
     if(ch == -1){return Menu();}
 
     if((ch == 1 && plynow->getEnergy() < hero->getA1Energy()) || 
-    (ch == 2 && plynow->getEnergy() < hero->getA2Energy()) || 
+    (ch == 2 && (plynow->getEnergy() < hero->getA2Energy() || 
+    (plynow->getLiveHeroes() == 1 && hero->getId() == 5))) || 
     (ch == 3 && (plynow->getEnergy() < hero->getSpEnergy() || 
-    plynow->getActive() < hero->getSpecial() || plynow->getLiveHeroes() == 1)) || (ch < 1 || ch > 3)){
+    plynow->getActive() < hero->getSpecial() || 
+    (plynow->getLiveHeroes() == 1 && hero->getId() == 6))) || (ch < 1 || ch > 3)){
         cout << "this ability is cannot be selected\n"; return Menu();
     }
     hero->useAbility(

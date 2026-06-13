@@ -35,16 +35,10 @@ bool Hero::isInvisible(){
 int message(string m, vector<unique_ptr<Hero>>& heroes){
     int amount = 0;
     cout << m;
-    try{
-        cin >> amount;
-        while((amount < 1 || amount > 3) || !heroes.at(amount-1).get()->isAlive() || 
-        heroes.at(amount-1).get()->isInvisible()){
-            cout << "404 Try Again : ";
-            cin >> amount;
-        }
-    }
-    catch(const std::exception& e){
-        std::cerr << e.what() << "\ntry again : ";
+    cin >> amount;
+    while((amount < 1 || amount > 3) || !heroes.at(amount-1).get()->isAlive() || 
+    heroes.at(amount-1).get()->isInvisible()){
+        cout << "404 Try Again : ";
         cin >> amount;
     }
     return amount;
@@ -504,7 +498,8 @@ int PouyaScorpion::getSpEnergy(){
 void MrShahriar::joke(vector<unique_ptr<Hero>>& enemyheroes){
     int amount = message("which enemy are you attacking : ", enemyheroes);
     int random = getRandom(0, 4);
-    if(random != 0)
+    if(random == 0){cout << "HaahahahahahaaaaaaaaaaA!!!!!\n";}
+    else
         enemyheroes.at(amount-1).get()->decreaseHp(enhanceDamage(60), reverse);
 }
 
